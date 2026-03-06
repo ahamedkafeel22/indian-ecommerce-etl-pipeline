@@ -1,0 +1,16 @@
+[2026-03-06T15:14:19.037+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.summary manual__2026-03-06T15:14:05.042795+00:00 [queued]>
+[2026-03-06T15:14:19.045+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.summary manual__2026-03-06T15:14:05.042795+00:00 [queued]>
+[2026-03-06T15:14:19.046+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-03-06T15:14:19.063+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): summary> on 2026-03-06 15:14:05.042795+00:00
+[2026-03-06T15:14:19.070+0000] {standard_task_runner.py:60} INFO - Started process 645 to run task
+[2026-03-06T15:14:19.073+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'summary', 'manual__2026-03-06T15:14:05.042795+00:00', '--job-id', '20', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp47a6xm7c']
+[2026-03-06T15:14:19.076+0000] {standard_task_runner.py:88} INFO - Job 20: Subtask summary
+[2026-03-06T15:14:19.160+0000] {task_command.py:423} INFO - Running <TaskInstance: ecommerce_etl_pipeline.summary manual__2026-03-06T15:14:05.042795+00:00 [running]> on host 019e7ef59d1e
+[2026-03-06T15:14:19.273+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='kafeel' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='summary' AIRFLOW_CTX_EXECUTION_DATE='2026-03-06T15:14:05.042795+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-06T15:14:05.042795+00:00'
+[2026-03-06T15:14:19.288+0000] {logging_mixin.py:188} INFO - 🎉 Pipeline complete!
+[2026-03-06T15:14:19.290+0000] {logging_mixin.py:188} INFO -    Records processed: 58,982
+[2026-03-06T15:14:19.291+0000] {logging_mixin.py:188} INFO -    Tables: fact_orders, dim_customers, dim_products, daily_summary
+[2026-03-06T15:14:19.291+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-03-06T15:14:19.303+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=ecommerce_etl_pipeline, task_id=summary, execution_date=20260306T151405, start_date=20260306T151419, end_date=20260306T151419
+[2026-03-06T15:14:19.326+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-03-06T15:14:19.347+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

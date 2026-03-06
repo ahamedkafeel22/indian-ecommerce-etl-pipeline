@@ -31,11 +31,10 @@ def load(tables: dict):
         logger.info(f"✅ Loaded {table_name}: {len(df):,} rows")
 
     # Create indexes for performance
-    with engine.connect() as conn:
+    with engine.begin() as conn:
         conn.execute(text("CREATE INDEX IF NOT EXISTS idx_orders_date     ON fact_orders(order_date)"))
         conn.execute(text("CREATE INDEX IF NOT EXISTS idx_orders_category ON fact_orders(category)"))
         conn.execute(text("CREATE INDEX IF NOT EXISTS idx_orders_city     ON fact_orders(city)"))
         conn.execute(text("CREATE INDEX IF NOT EXISTS idx_orders_status   ON fact_orders(status)"))
-        conn.commit()
     logger.info("✅ Indexes created")
     engine.dispose()

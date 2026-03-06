@@ -1,0 +1,29 @@
+[2026-03-06T15:02:51.159+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.load manual__2026-03-06T14:48:34.664483+00:00 [queued]>
+[2026-03-06T15:02:51.169+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.load manual__2026-03-06T14:48:34.664483+00:00 [queued]>
+[2026-03-06T15:02:51.170+0000] {taskinstance.py:2170} INFO - Starting attempt 5 of 6
+[2026-03-06T15:02:51.191+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): load> on 2026-03-06 14:48:34.664483+00:00
+[2026-03-06T15:02:51.196+0000] {standard_task_runner.py:60} INFO - Started process 513 to run task
+[2026-03-06T15:02:51.202+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'load', 'manual__2026-03-06T14:48:34.664483+00:00', '--job-id', '14', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmpspw9itpe']
+[2026-03-06T15:02:51.205+0000] {standard_task_runner.py:88} INFO - Job 14: Subtask load
+[2026-03-06T15:02:51.326+0000] {task_command.py:423} INFO - Running <TaskInstance: ecommerce_etl_pipeline.load manual__2026-03-06T14:48:34.664483+00:00 [running]> on host 019e7ef59d1e
+[2026-03-06T15:02:51.434+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='kafeel' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-03-06T14:48:34.664483+00:00' AIRFLOW_CTX_TRY_NUMBER='5' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-06T14:48:34.664483+00:00'
+[2026-03-06T15:02:52.094+0000] {extract.py:8} INFO - Extracting data from /opt/***/data/raw_orders.csv
+[2026-03-06T15:02:52.325+0000] {extract.py:10} INFO - Extracted 58,982 records
+[2026-03-06T15:02:52.326+0000] {validate.py:7} INFO - 🔍 Validating data...
+[2026-03-06T15:02:52.349+0000] {validate.py:27} INFO - ✅ Validation complete: 58,982 valid records
+[2026-03-06T15:02:52.353+0000] {transform.py:7} INFO - Starting transformation...
+[2026-03-06T15:02:52.781+0000] {transform.py:72} INFO - ✅ fact_orders:    58,982 rows
+[2026-03-06T15:02:52.782+0000] {transform.py:73} INFO - ✅ dim_customers:  13,795 rows
+[2026-03-06T15:02:52.783+0000] {transform.py:74} INFO - ✅ dim_products:   41 rows
+[2026-03-06T15:02:52.784+0000] {transform.py:75} INFO - ✅ daily_summary:  731 rows
+[2026-03-06T15:02:52.787+0000] {load.py:21} INFO - Connected to PostgreSQL
+[2026-03-06T15:02:55.861+0000] {load.py:31} INFO - ✅ Loaded fact_orders: 58,982 rows
+[2026-03-06T15:02:56.303+0000] {load.py:31} INFO - ✅ Loaded dim_customers: 13,795 rows
+[2026-03-06T15:02:56.327+0000] {load.py:31} INFO - ✅ Loaded dim_products: 41 rows
+[2026-03-06T15:02:56.376+0000] {load.py:31} INFO - ✅ Loaded daily_summary: 731 rows
+[2026-03-06T15:02:56.549+0000] {load.py:39} INFO - ✅ Indexes created
+[2026-03-06T15:02:56.550+0000] {logging_mixin.py:188} INFO - ✅ All tables loaded to PostgreSQL!
+[2026-03-06T15:02:56.557+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-03-06T15:02:56.570+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=ecommerce_etl_pipeline, task_id=load, execution_date=20260306T144834, start_date=20260306T150251, end_date=20260306T150256
+[2026-03-06T15:02:56.634+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-03-06T15:02:56.668+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check
