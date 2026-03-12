@@ -12,6 +12,17 @@
 
 ---
 
+## 🏢 Business Understanding
+
+| | |
+|---|---|
+| **Business Problem** | Fast-growing Indian e-commerce businesses generate massive volumes of raw transactional data across multiple sources (orders, products, customers, returns). Without a structured data pipeline, this data remains siloed, inconsistent, and unusable for analytics — preventing data-driven decisions on inventory, marketing, and customer behaviour. |
+| **Business Objective** | Design and implement a scalable, automated ETL pipeline that ingests raw e-commerce data, applies business logic transformations, enforces data quality standards, and loads clean, structured data into a relational warehouse ready for analytics and BI reporting. |
+| **Business Constraint** | Pipeline must handle 500,000+ records reliably, include automated data quality checks to catch corrupt or missing data, run without manual intervention, and output data in a format directly consumable by BI tools like Power BI and Tableau. |
+| **Business Success Criteria** | Business analysts can query clean, structured e-commerce data from the MySQL warehouse at any time — eliminating manual data cleaning and enabling self-serve analytics without engineering support. |
+| **ML Success Criteria** | Pipeline achieves 99%+ reliability with automated error detection; data quality checks catch 100% of null primary keys, duplicate records, and type mismatches before warehouse loading. |
+| **Economic Success Criteria** | Eliminating manual data preparation (est. 20 hrs/week @ $30/hr) saves $31,200/year. Faster analytics access enables 15–20% better inventory decisions — reducing overstock and stockout costs significantly for a mid-size e-commerce business. |
+
 ## 🎯 Project Overview
 
 A production-style, end-to-end data engineering pipeline for an Indian e-commerce platform (Flipkart/Amazon India style). Raw transactional data is extracted, validated with Pydantic, transformed into a star-schema warehouse, loaded into PostgreSQL, and orchestrated daily via Apache Airflow running in Docker. Analytics are served through a 5-tab interactive Streamlit dashboard.
